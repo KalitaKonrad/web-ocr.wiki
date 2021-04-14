@@ -17,3 +17,8 @@ Otrzymywany response zawiera wykryty tekst oraz jego koordynaty. W przypadku det
 ## Wybrana metodyka
 
 **Klasyczna** - wybraliśmy ją ze względu na to, że pozwala na dokładne zaplanowanie poszczególynch prac oraz bezwzględne trzymanie się terminów. Projekt będzue realizowany krok po kroku, bez jakichkolwiek zmian, ponieważ jest to dość wąska tematyka to nie przewidujemy żadnych większych zmian.
+
+
+## Licencja
+
+W projekcie użyta będzie licencja **GPL-3.0 License**.
