@@ -1,0 +1,18 @@
+## Założenia projektu
+
+Aplikacja ma umożliwiać wykorzystanie Google OCR Api do analizy tekstów (plików PDF).
+
+## Frontend
+- React
+- ChakraUI
+- Axios (biblioteka do wysyłania zapytań i komunikacji poprzez Google OCR REST API)
+
+Wstępny design:
+
+![design](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/09f4719d-3352-4de9-8bf6-a11525e99cd1/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210414%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210414T081119Z&X-Amz-Expires=86400&X-Amz-Signature=304218a8e51c559208c5e6716bb482edf8d98dd31e97bf376687790da66f6ce0&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22)
+
+Otrzymywany response zawiera wykryty tekst oraz jego koordynaty. W przypadku detekcji w pliku pdf/tiff dodatkowo otrzymujemy lokacje w pliku pdf i daną stronę.
+
+## Wybrana metodyka
+
+**Klasyczna** - wybraliśmy ją ze względu na to, że pozwala na dokładne zaplanowanie poszczególynch prac oraz bezwzględne trzymanie się terminów. Projekt będzue realizowany krok po kroku, bez jakichkolwiek zmian, ponieważ jest to dość wąska tematyka to nie przewidujemy żadnych większych zmian.
