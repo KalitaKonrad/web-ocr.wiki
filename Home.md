@@ -1,9 +1,10 @@
 ## Założenia projektu
 
-Aplikacja ma umożliwiać wykorzystanie Google OCR Api do analizy tekstów (plików PDF).
+Aplikacja ma umożliwiać wykorzystanie Google OCR API do analizy tekstów (plików PDF). Wyświetlane będą właściwości tekstu oraz będzie możliwość jego edycji już po sparsowaniu poprzez API.
 
 ## Frontend
 - React
+- TypeScript
 - ChakraUI
 - Axios (biblioteka do wysyłania zapytań i komunikacji poprzez Google OCR REST API)
 
