@@ -6,7 +6,8 @@ Aplikacja ma umożliwiać wykorzystanie Google OCR API do analizy tekstów (plik
 - React
 - TypeScript
 - ChakraUI
-- Axios (biblioteka do wysyłania zapytań i komunikacji poprzez Google OCR REST API)
+- Axios (biblioteka do wysyłania zapytań i komunikacji z backendem)
+- Next JS (połączenie z Google Vision Api i Cloud Storage)
 
 Wstępny design:
 
