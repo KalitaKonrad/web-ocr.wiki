@@ -33,7 +33,7 @@ W projekcie użyta będzie licencja **GPL-3.0 License**.
 4. Ładowanie pliku z lokalnego zasobu i jego podgląd w aplikacji.
 5. Przesyłanie plików do zasobnika w Cloud Storage bezpośrednio z aplikacji
 6. Podgląd i nawigacja między stronami w panelu bocznym. Obsługa detekcji pozostałych stron pliku.
-7. Zapisywanie detekcji i przesłanego pliku po przeładowaniu strony
+7. Zapisywanie detekcji po zmienieniu strony
 8. Wyświetlanie właściwości wykrytego tekstu.
 9. Obsługa błędów
 10. Końcowe stylowanie
