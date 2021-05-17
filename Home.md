@@ -26,7 +26,7 @@ W projekcie użyta będzie licencja **GPL-3.0 License**.
 
 
 
-# Realizacja Projektu podzielona na etapy
+## Realizacja Projektu podzielona na etapy
 1. Zaprojektowanie i implementacja głównego szkieletu strony
 2. Połączenie z Google Api, konfiguracja, autoryzacja, przetworzenie testowych zapytań i odpowiedzi
 3. Detekcja tekstu na podstawie wysyłanego zapytania do Google Api wraz z nazwą pliku wprowadzoną przez użytkownika w aplikacji. Wyświetlanie detekcji. (ten etap zakłada, że plik został uprzednio umieszczony w zasobniku Cloud Storage)
@@ -39,3 +39,15 @@ W projekcie użyta będzie licencja **GPL-3.0 License**.
 10. Końcowe stylowanie
 11. Konfiguracja Vercel do deploymentu
 12. Testowanie i naprawa błędów
+
+## Podział na komponenty
+
+1. **Main Content:**
+* W głównym oknie znajdują się dwa komponenty główne - _TextArea_. Znajdują się one na środku widoku. Komponent po lewej stronie umożliwia podgląd (odpowiednio duże okno, tak aby było czytelne) obecnie wybranej strony PDFa. Na dole tego komponentu znajdują się przyciski do nawigacji pomiędzy stronami. Wszystkie zmiany stron są zsynchronizowane z widokiem znajdującym się w panelu bocznym po lewej stronie (opis tego komponentu poniżej). Drugi komponent typu _TextArea_ znajdujący się po prawej stronie daje wynikowy tekst po przepuszczeniu go poprzez Google OCR API. Zwrócony tekst jest w pełni edytowalny - użytkownik może w niego ingerować, a jego akcje zapisywane są w stanie aplikacji.
+2. **Left Panel:**
+* Panel boczny znajdujący się po lewej stronie umożliwia podgląd załadowanego lokalnie pliku PDF. Zawiera on listę komponentów _SiteThumbnail_, które reprezentują poszczególne strony PDFa. Możemy tam swobodnie poruszać się po wszystkich stronach i przełączać między nimi. Widoczne tam strony PDFa nie mają żadnych zmian i są czystym plikiem wczytanym przez użytkownika. Do poprawnego wyświetlenia PDFa użyta została biblioteka _react-pdf_.
+3. **Right Panel:**
+* Panel boczny znajdujący się po prawej stronie prezentuje właściwości wykrytego przy użyciu Google OCR API tekstu.
+4. **Upload File Modal:**
+* Komponent odpowiedzialny za umożliwienie wrzucenie pliku lokalnie od użytkownika i przesłanie go na backend (NextJS). Komponent ten używa biblioteki _react-dropzone_, która poza zwykłym wybraniem pliku z systemu plików umożliwia funkcjonalność _drag'n'drop_. Wybierany plik jest walidowany i w przypadku, gdy jego rozszerzenie różni się od _.pdf_ to stosowna informacja zwortna wyświetlana jest użytkownikowi.
+* Jeśli plik zostanie zaakceptowany (ma rozszerzenie PDF) to jest on przesyłany na backend gdzie plik jest przesyłany dalej do Google Cloud Storage. Przechowywanie tam pliku jest wymagan, poniewaz tylko stamtąd Google OCR API jest w stanie wykonać detekcję. Po zapisaniu tego pliku wysyłane jest zapytanie, aby została wykonana detekcja tekstu. Jako rezultat odsyłany jest JSON z wykrytym tekstem i jego parametrami.
