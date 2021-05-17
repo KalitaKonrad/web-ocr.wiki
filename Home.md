@@ -51,3 +51,5 @@ W projekcie użyta będzie licencja **GPL-3.0 License**.
 4. **Upload File Modal:**
 * Komponent odpowiedzialny za umożliwienie wrzucenie pliku lokalnie od użytkownika i przesłanie go na backend (NextJS). Komponent ten używa biblioteki _react-dropzone_, która poza zwykłym wybraniem pliku z systemu plików umożliwia funkcjonalność _drag'n'drop_. Wybierany plik jest walidowany i w przypadku, gdy jego rozszerzenie różni się od _.pdf_ to stosowna informacja zwortna wyświetlana jest użytkownikowi.
 * Jeśli plik zostanie zaakceptowany (ma rozszerzenie PDF) to jest on przesyłany na backend gdzie plik jest przesyłany dalej do Google Cloud Storage. Przechowywanie tam pliku jest wymagan, poniewaz tylko stamtąd Google OCR API jest w stanie wykonać detekcję. Po zapisaniu tego pliku wysyłane jest zapytanie, aby została wykonana detekcja tekstu. Jako rezultat odsyłany jest JSON z wykrytym tekstem i jego parametrami.
+
+Do stylowania każdego z powyższych komponentów została użyta ChakraUI. Do dbania o poprawność typowania i czysty kod zostały użyte odpowiednio TypeScript + Eslint. 
