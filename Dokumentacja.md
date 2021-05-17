@@ -1,4 +1,5 @@
 # Dokumentacja
+pełna dokumentacja wraz z schematami i linkami znajduje się w plikach repozytorium pod nazwą Dokumentacja.pdf
 
 ## Założenia projektu
 
