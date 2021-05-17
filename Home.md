@@ -51,5 +51,25 @@ W projekcie użyta będzie licencja **GPL-3.0 License**.
 4. **Upload File Modal:**
 * Komponent odpowiedzialny za umożliwienie wrzucenie pliku lokalnie od użytkownika i przesłanie go na backend (NextJS). Komponent ten używa biblioteki _react-dropzone_, która poza zwykłym wybraniem pliku z systemu plików umożliwia funkcjonalność _drag'n'drop_. Wybierany plik jest walidowany i w przypadku, gdy jego rozszerzenie różni się od _.pdf_ to stosowna informacja zwortna wyświetlana jest użytkownikowi.
 * Jeśli plik zostanie zaakceptowany (ma rozszerzenie PDF) to jest on przesyłany na backend gdzie plik jest przesyłany dalej do Google Cloud Storage. Przechowywanie tam pliku jest wymagan, poniewaz tylko stamtąd Google OCR API jest w stanie wykonać detekcję. Po zapisaniu tego pliku wysyłane jest zapytanie, aby została wykonana detekcja tekstu. Jako rezultat odsyłany jest JSON z wykrytym tekstem i jego parametrami.
+5. **Store:**
+* mechanizm state-management z wykorzystaniem pakietu zustand. Store
+przechowuje wykrytą detekcje w tablicy tesktów dla każdej strony pliku. Po
+modyfikacji detekcji przez użytkownika elementy tablicy są modyfikowane.
+Dzięki takiemu przechowywaniu tekstów można się do nich łatwo odwołać
+w całej aplikacji oraz zachować zmodyfikowany tekst użytkownika przez
+cały czas jego użytkowania aplikacji
+6. **API:**
+* API umożliwia komunikacje z Cloud Storage oraz Google Vision Api.
+Frontend do komunikacji z API wykorzystuje pośrednio bibliotekę axios.
+* Upload plików do zdefiniowanego zasobnika Cloud Storage wykorzystując
+metodę POST. Przesyłany plik jest wcześniej wprowadzony przez
+użytkownika
+* Wysyłanie requestów do Google Vision Api o detekcje tekstu na podstawie
+nazwy do wcześniej zapisanego w zasobniku Cloud Storage pliku PDF.
+Otrzymywanie odpowiedzi w formacie JSON zawierającej detekcje wraz z
+dodatkowymi właściwościami.
+
+
+
 
 Do stylowania każdego z powyższych komponentów została użyta ChakraUI. Do dbania o poprawność typowania i czysty kod zostały użyte odpowiednio TypeScript + Eslint. 
